@@ -3,201 +3,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Town Hall Q&A</title>
+<title>Ask Chris — Sealion Cargo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #f9f8f5;
-    --surface: #ffffff;
-    --raised: #f2f1ee;
-    --border: rgba(0,0,0,0.1);
-    --border-em: rgba(0,0,0,0.18);
-    --ink: #1a1a18;
-    --muted: #6b6b67;
+    --blue: #21409A;
+    --blue-dark: #182e72;
+    --blue-light: #e8edf8;
+    --blue-mid: #3456b8;
+    --black: #231f20;
+    --grey: #C7C6C5;
+    --grey-light: #f4f4f3;
+    --grey-mid: #e0e0df;
+    --white: #ffffff;
+    --ink: #231f20;
+    --muted: #6b6a6a;
     --hint: #a0a09c;
-    --accent: #1a5cff;
-    --accent-soft: rgba(26,92,255,0.08);
-    --accent-text: #0040cc;
-    --success: #1a7a45;
-    --success-bg: #e6f5ed;
-    --warning: #7a4f00;
-    --warning-bg: #fff3d6;
     --danger: #b91c1c;
     --danger-bg: #fef2f2;
+    --success: #1a7a45;
+    --success-bg: #e6f5ed;
+    --coffee: #6F4E37;
+    --coffee-light: #f5efe9;
+    --beer: #c8860a;
+    --beer-light: #fef7e6;
     --radius: 8px;
-    --radius-lg: 12px;
-    --font-body: 'DM Sans', sans-serif;
-    --font-display: 'DM Serif Display', serif;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
   }
 
   body {
-    font-family: var(--font-body);
-    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    background: var(--grey-light);
     color: var(--ink);
     font-size: 15px;
     min-height: 100vh;
   }
 
-  /* LAYOUT */
-  .app-shell {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 16px 48px;
-  }
-
   /* HEADER */
   .site-header {
-    padding: 32px 0 0;
-    margin-bottom: 8px;
-  }
-  .site-header h1 {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 400;
-    color: var(--ink);
-    letter-spacing: -0.3px;
-  }
-  .site-header p {
-    font-size: 14px;
-    color: var(--muted);
-    margin-top: 4px;
+    background: var(--blue);
+    padding: 0;
   }
 
-  /* NAV */
-  .nav {
+  .header-top {
     display: flex;
-    border-bottom: 1px solid var(--border);
-    margin: 20px 0 0;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 20px 14px;
   }
-  .nav-btn {
-    padding: 12px 4px;
-    margin-right: 28px;
+
+  .logo-wrap svg { display: block; }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  .header-bottom {
+    background: var(--blue-dark);
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .header-nav {
+    display: flex;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .h-nav-btn {
+    padding: 14px 0;
+    margin-right: 32px;
     background: none;
     border: none;
-    border-bottom: 2px solid transparent;
+    border-bottom: 3px solid transparent;
     cursor: pointer;
-    font-family: var(--font-body);
-    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
     font-weight: 500;
-    color: var(--muted);
+    color: rgba(255,255,255,0.6);
     transition: color 0.15s, border-color 0.15s;
     position: relative;
-    top: 1px;
+    top: 0;
     white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-  .nav-btn:hover:not(.active) { color: var(--ink); }
+  .h-nav-btn.active { color: #fff; border-bottom-color: #fff; }
+  .h-nav-btn:hover:not(.active) { color: rgba(255,255,255,0.85); }
+
   .count-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
+    min-width: 18px;
     height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
+    padding: 0 4px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.25);
     color: #fff;
     font-size: 10px;
-    font-weight: 500;
-    margin-left: 5px;
-    vertical-align: middle;
+    font-weight: 600;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
   }
 
   /* PANELS */
-  .panel { display: none; padding: 28px 0 0; }
+  .panel { display: none; }
   .panel.active { display: block; }
 
-  /* SESSION TABS */
-  .session-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-  .sess-btn {
-    padding: 7px 18px;
-    border-radius: 99px;
-    border: 1px solid var(--border-em);
-    background: none;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .sess-btn.active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
+  /* SESSION CARDS */
+  .session-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
   }
 
-  /* FORM FIELDS */
-  .field { margin-bottom: 18px; }
+  @media (max-width: 500px) {
+    .session-cards { grid-template-columns: 1fr; }
+  }
+
+  .sess-card {
+    border-radius: var(--radius-lg);
+    border: 2px solid transparent;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+  }
+
+  .sess-card.coffee { border-color: var(--grey-mid); }
+  .sess-card.coffee.active { border-color: var(--coffee); background: var(--coffee-light); }
+  .sess-card.beer { border-color: var(--grey-mid); }
+  .sess-card.beer.active { border-color: var(--beer); background: var(--beer-light); }
+  .sess-card:hover:not(.active) { border-color: var(--grey); background: #fafafa; }
+
+  .sess-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .sess-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-family: 'Playfair Display', serif;
+  }
+  .sess-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* AGENDA BOX */
+  .agenda-box {
+    display: none;
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    border-left: 4px solid transparent;
+  }
+  .agenda-box.coffee-agenda { background: var(--coffee-light); border-color: var(--coffee); }
+  .agenda-box.beer-agenda { background: var(--beer-light); border-color: var(--beer); }
+  .agenda-box.visible { display: block; }
+  .agenda-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .agenda-items { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .agenda-items li {
+    font-size: 13px;
+    color: var(--ink);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .agenda-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  .agenda-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* FORM */
+  .form-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    border: 1px solid var(--grey-mid);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+  .field { margin-bottom: 16px; }
   .field label {
     display: block;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 600;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
   }
   .field input,
-  .field textarea,
-  .field select {
+  .field textarea {
     width: 100%;
     padding: 11px 14px;
-    border: 1px solid var(--border-em);
+    border: 1.5px solid var(--grey-mid);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--white);
     color: var(--ink);
-    font-family: var(--font-body);
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
     resize: vertical;
-    appearance: none;
   }
   .field input:focus,
-  .field textarea:focus,
-  .field select:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+  .field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(33,64,154,0.1);
   }
-  .field textarea { min-height: 100px; }
+  .field textarea { min-height: 110px; }
 
   .submit-btn {
     width: 100%;
     padding: 13px;
-    background: var(--accent);
+    background: var(--blue);
     color: #fff;
     border: none;
     border-radius: var(--radius);
-    font-family: var(--font-body);
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
   }
-  .submit-btn:hover { opacity: 0.9; }
+  .submit-btn:hover { background: var(--blue-dark); }
   .submit-btn:active { transform: scale(0.99); }
-  .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
   .toast {
     display: none;
     margin-top: 14px;
-    padding: 11px 14px;
+    padding: 12px 16px;
     border-radius: var(--radius);
     font-size: 13px;
     font-weight: 500;
+    line-height: 1.5;
   }
   .toast.success { display: block; background: var(--success-bg); color: var(--success); }
   .toast.error { display: block; background: var(--danger-bg); color: var(--danger); }
 
-  /* ADMIN */
+  /* SEALION FOOTER DECO */
+  .sealion-deco {
+    text-align: center;
+    padding: 24px 0 0;
+    color: var(--hint);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .sealion-deco svg { opacity: 0.35; }
+
+  /* PASSWORD SCREEN */
+  .pw-wrap {
+    display: none;
+    padding: 0;
+  }
+  .pw-wrap.active { display: block; }
+
+  .pw-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--grey-mid);
+    padding: 36px 28px;
+    max-width: 380px;
+  }
+
+  .pw-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .pw-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .pw-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+
+  .pw-row { display: flex; gap: 8px; }
+  .pw-row input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1.5px solid var(--grey-mid);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .pw-row input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(33,64,154,0.1);
+  }
+  .pw-btn {
+    padding: 11px 20px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .pw-btn:hover { background: var(--blue-dark); }
+
+  .pw-error {
+    display: none;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--danger);
+    font-weight: 500;
+  }
+  .pw-error.visible { display: block; }
+
+  /* ADMIN CONTENT */
+  .admin-content { display: none; }
+  .admin-content.active { display: block; }
+
   .admin-toolbar {
     display: flex;
     align-items: center;
@@ -206,93 +391,97 @@
     margin-bottom: 20px;
     flex-wrap: wrap;
   }
+
   .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
   .filter-btn {
     padding: 6px 13px;
     border-radius: 99px;
-    border: 1px solid var(--border-em);
-    background: none;
-    font-family: var(--font-body);
+    border: 1.5px solid var(--grey-mid);
+    background: var(--white);
+    font-family: 'Inter', sans-serif;
     font-size: 12px;
     font-weight: 500;
     color: var(--muted);
     cursor: pointer;
     transition: all 0.15s;
   }
-  .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .filter-btn:hover:not(.active) { background: var(--raised); color: var(--ink); }
+  .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .filter-btn:hover:not(.active) { border-color: var(--grey); color: var(--ink); }
 
-  .action-group { display: flex; gap: 6px; }
+  .action-group { display: flex; gap: 6px; flex-wrap: wrap; }
   .tool-btn {
     padding: 7px 13px;
     border-radius: var(--radius);
-    border: 1px solid var(--border-em);
-    background: var(--surface);
-    font-family: var(--font-body);
+    border: 1.5px solid var(--grey-mid);
+    background: var(--white);
+    font-family: 'Inter', sans-serif;
     font-size: 12px;
     font-weight: 500;
     color: var(--muted);
     cursor: pointer;
     transition: all 0.15s;
   }
-  .tool-btn:hover { background: var(--raised); color: var(--ink); }
+  .tool-btn:hover { background: var(--grey-light); color: var(--ink); }
   .tool-btn.danger { color: var(--danger); border-color: rgba(185,28,28,0.25); }
   .tool-btn.danger:hover { background: var(--danger-bg); }
+  .tool-btn.lock { color: var(--blue); border-color: rgba(33,64,154,0.3); }
+  .tool-btn.lock:hover { background: var(--blue-light); }
 
-  /* SESSION SECTION */
-  .session-section { margin-bottom: 32px; }
+  /* SESSION SECTIONS */
+  .session-section { margin-bottom: 28px; }
+
   .session-heading {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--grey-mid);
   }
-  .session-heading span {
-    font-size: 13px;
-    font-weight: 500;
+
+  .sess-heading-icon { font-size: 18px; }
+  .sess-heading-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
     color: var(--ink);
   }
-  .session-count {
-    font-size: 11px;
-    color: var(--hint);
-    font-weight: 400;
-  }
+  .sess-heading-count { font-size: 12px; color: var(--hint); margin-left: auto; }
 
   /* Q CARDS */
   .q-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--white);
+    border: 1.5px solid var(--grey-mid);
     border-radius: var(--radius-lg);
     padding: 16px 18px;
     margin-bottom: 10px;
     transition: border-color 0.15s;
   }
-  .q-card:hover { border-color: var(--border-em); }
+  .q-card:hover { border-color: var(--grey); }
   .q-card.answered { opacity: 0.5; }
-  .q-card.flagged { border-left: 3px solid var(--accent); padding-left: 15px; }
+  .q-card.flagged { border-left: 4px solid var(--blue); }
 
   .q-meta {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
     flex-wrap: wrap;
   }
-  .q-name { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .q-name { font-size: 12px; font-weight: 600; color: var(--muted); }
   .q-time { font-size: 11px; color: var(--hint); }
 
   .badge {
     font-size: 10px;
-    font-weight: 500;
+    font-weight: 600;
     padding: 2px 8px;
     border-radius: 99px;
     display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
-  .badge.pre { background: var(--raised); color: var(--muted); }
-  .badge.answered { background: var(--success-bg); color: var(--success); }
-  .badge.flagged { background: var(--accent-soft); color: var(--accent-text); }
+  .badge.answered-b { background: var(--success-bg); color: var(--success); }
+  .badge.flagged-b { background: var(--blue-light); color: var(--blue); }
 
   .q-text {
     font-size: 14px;
@@ -303,11 +492,11 @@
   .q-edit-input {
     width: 100%;
     padding: 9px 11px;
-    border: 1px solid var(--border-em);
+    border: 1.5px solid var(--grey-mid);
     border-radius: var(--radius);
-    background: var(--bg);
+    background: var(--grey-light);
     color: var(--ink);
-    font-family: var(--font-body);
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     line-height: 1.5;
     resize: vertical;
@@ -316,185 +505,217 @@
     margin-bottom: 10px;
     display: none;
   }
-  .q-edit-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .q-edit-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(33,64,154,0.1); }
 
   .q-actions { display: flex; gap: 6px; flex-wrap: wrap; }
   .q-btn {
-    padding: 5px 11px;
+    padding: 5px 12px;
     border-radius: 99px;
-    border: 1px solid var(--border-em);
+    border: 1.5px solid var(--grey-mid);
     background: none;
-    font-family: var(--font-body);
+    font-family: 'Inter', sans-serif;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--muted);
     cursor: pointer;
     transition: all 0.12s;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
-  .q-btn:hover { background: var(--raised); color: var(--ink); }
-  .q-btn.edit { color: var(--accent-text); border-color: rgba(26,92,255,0.3); }
-  .q-btn.edit:hover { background: var(--accent-soft); }
+  .q-btn:hover { background: var(--grey-light); color: var(--ink); }
+  .q-btn.edit { color: var(--blue); border-color: rgba(33,64,154,0.3); }
+  .q-btn.edit:hover { background: var(--blue-light); }
   .q-btn.done { color: var(--success); border-color: rgba(26,122,69,0.3); }
   .q-btn.done:hover { background: var(--success-bg); }
   .q-btn.del { color: var(--danger); border-color: rgba(185,28,28,0.25); }
   .q-btn.del:hover { background: var(--danger-bg); }
-  .q-btn.save { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .q-btn.save:hover { opacity: 0.88; }
+  .q-btn.save { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .q-btn.save:hover { background: var(--blue-dark); }
 
   .empty-state {
     text-align: center;
-    padding: 36px 20px;
+    padding: 32px 20px;
     color: var(--hint);
     font-size: 13px;
-    background: var(--surface);
-    border: 1px dashed var(--border-em);
+    background: var(--white);
+    border: 1.5px dashed var(--grey-mid);
     border-radius: var(--radius-lg);
   }
 
-  /* PASSWORD SCREEN */
-  .pw-screen {
-    display: none;
-    padding: 48px 0 0;
-    max-width: 340px;
-  }
-  .pw-screen.active { display: block; }
-  .pw-title {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 400;
-    margin-bottom: 6px;
-  }
-  .pw-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 24px;
-    line-height: 1.5;
-  }
-  .pw-row {
-    display: flex;
-    gap: 8px;
-  }
-  .pw-row input {
-    flex: 1;
-    padding: 11px 14px;
-    border: 1px solid var(--border-em);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .pw-row input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-  .pw-btn {
-    padding: 11px 20px;
-    background: var(--ink);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.15s;
-    white-space: nowrap;
-  }
-  .pw-btn:hover { opacity: 0.85; }
-  .pw-error {
-    display: none;
-    margin-top: 10px;
-    font-size: 13px;
-    color: var(--danger);
-    font-weight: 500;
-  }
-  .pw-error.visible { display: block; }
-  .lock-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--raised);
+  /* SEALION WATERMARK */
+  .footer-brand {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--grey-mid);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 16px;
   }
-  .admin-unlocked { display: none; }
-  .admin-unlocked.active { display: block; }
 
-  /* PRINT */
   @media print {
-    .nav, .q-actions, .admin-toolbar, .tool-btn, .filter-btn { display: none !important; }
-    .panel { display: block !important; }
-    #panel-submit { display: none !important; }
+    .site-header .header-bottom,
+    .q-actions,
+    .admin-toolbar,
+    .sess-card,
+    .agenda-box { display: none !important; }
+    .admin-content { display: block !important; }
     body { background: white; }
-    .q-card { break-inside: avoid; border: 1px solid #ddd; margin-bottom: 8px; }
   }
 
-  @media (max-width: 480px) {
-    .site-header h1 { font-size: 26px; }
+  @media (max-width: 520px) {
+    .header-eyebrow { display: none; }
     .admin-toolbar { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
 <body>
-<div class="app-shell">
 
-  <header class="site-header">
-    <h1>Town Hall Q&A</h1>
-    <p>Submit your questions for Chris and the team</p>
-  </header>
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="160" height="18" viewBox="0 0 181.78 20">
+        <g transform="translate(-89.108 -46)">
+          <g transform="translate(89.108 46)">
+            <path d="M264.214,505.923v15l13.718,2.5v-20Z" transform="translate(-264.214 -503.424)" fill="#fff"/>
+            <path d="M330.454,503.422v20l2.071-.4v-19.2Z" transform="translate(-314.442 -503.422)" fill="rgba(255,255,255,0.5)"/>
+            <path d="M350.184,506.595l-1.755-.338v18.629l1.755-.337Z" transform="translate(-328.071 -505.571)" fill="rgba(255,255,255,0.5)"/>
+            <path d="M366.848,509.181l-1.756-.337v17.378l1.756-.337Z" transform="translate(-340.707 -507.533)" fill="rgba(255,255,255,0.5)"/>
+            <path d="M400.188,514.351l-1.755-.338v14.879l1.755-.338Z" transform="translate(-365.988 -511.453)" fill="rgba(255,255,255,0.5)"/>
+            <path d="M383.523,511.767l-1.755-.337v16.127l1.755-.337Z" transform="translate(-353.351 -509.494)" fill="rgba(255,255,255,0.5)"/>
+            <path d="M416.858,516.936,415.1,516.6v13.628l1.755-.338Z" transform="translate(-378.629 -513.413)" fill="rgba(255,255,255,0.5)"/>
+          </g>
+          <g transform="translate(134.017 49.823)">
+            <g transform="translate(0 0)">
+              <path d="M352.523,609.877q-1.016-.725-4.276-.725-3.088,0-4.089.766t-1,3.139v8.73h2.364v-5.438h5.647v5.438h2.366v-8.855q0-2.332-1.013-3.055m-7,4.668v-1.53c0-.888.163-1.446.482-1.674a8.206,8.206,0,0,1,4.672,0q.494.336.493,1.594v1.613Z" transform="translate(-322.373 -609.152)" fill="#fff"/>
+              <path d="M271.442,613.3v-.26c0-1.3-.408-1.595-2.28-1.595-2.225,0-2.707.278-2.707,1.613,0,1,.223,1.391.872,1.576a4.451,4.451,0,0,0,.945.112l.445.037.464.019.445.019a13.412,13.412,0,0,1,2.3.241c1.557.353,2.095,1.187,2.095,3.189,0,1.632-.2,2.429-.76,2.984-.76.742-1.669.927-4.394.927a9.471,9.471,0,0,1-3.077-.315,2.409,2.409,0,0,1-1.668-2.28,8.7,8.7,0,0,1-.074-1.13v-.3h2.28c.019,1.019.075,1.335.334,1.65.315.408.574.464,2.6.464,2.076,0,2.429-.278,2.429-1.872,0-.853-.2-1.242-.723-1.409a4.442,4.442,0,0,0-1.019-.148l-.445-.019-.426-.037-.427-.019a16.613,16.613,0,0,1-2.113-.185c-1.8-.315-2.447-1.224-2.447-3.392,0-1.465.315-2.373.983-2.855.741-.556,1.724-.742,3.93-.742,2.113,0,2.966.148,3.671.612a2.96,2.96,0,0,1,1.056,2.632v.482Z" transform="translate(-264.045 -609.462)" fill="#fff"/>
+              <path d="M308.533,615.17H314.3v1.743h-5.765V620.4h6.136v1.965H306.16V610h8.454v1.965h-6.081Z" transform="translate(-295.095 -609.776)" fill="#fff"/>
+              <path d="M389.875,620.286h5.765v2.076H387.5V610h2.373Z" transform="translate(-355.066 -609.775)" fill="#fff"/>
+              <rect width="2.373" height="12.365" transform="translate(41.992 0.222)" fill="#fff"/>
+              <path d="M440.506,616.4a12.252,12.252,0,0,0,.056,1.743c.092,1,.315,1.483.815,1.724a5.284,5.284,0,0,0,2.318.26c2.02,0,2.484-.2,2.8-1.168a6.325,6.325,0,0,0,.223-1.65V615.82c0-1.687,0-1.594-.019-1.891-.056-1.205-.3-1.761-.853-2.058a4.829,4.829,0,0,0-2.206-.259,5.181,5.181,0,0,0-2.206.241c-.538.278-.779.76-.871,1.724a11.9,11.9,0,0,0-.056,1.464Zm6.637-6.34a3.313,3.313,0,0,1,1.835,2.669,16.456,16.456,0,0,1,.148,2.966A19.119,19.119,0,0,1,449,618.9a3.242,3.242,0,0,1-1.669,2.67c-.816.445-1.761.593-3.893.593-1.947,0-2.892-.166-3.689-.649a3.319,3.319,0,0,1-1.52-2.521,17.2,17.2,0,0,1-.13-2.725c0-.908.019-1.687.037-2.354a4.4,4.4,0,0,1,1.186-3.319c.89-.779,1.909-1.02,4.3-1.02a7.542,7.542,0,0,1,3.523.482" transform="translate(-392.366 -609.462)" fill="#fff"/>
+              <path d="M496.743,622.362h-3.986l-3.541-6.785c-.167-.334-.445-.946-.816-1.78l-.389-.89-.13-.3-.148-.278-.13-.3h-.074v.26l.018.278v.26c.056,1.279.056,1.409.056,2.428v7.1h-2.336V610h3.967l3.225,6.266c.3.611.63,1.279.983,2.02.611,1.316.315.7.945,2.021h.074v-.26l-.019-.278v-.259c-.055-1.242-.055-1.372-.055-2.392V610h2.354Z" transform="translate(-427.144 -609.775)" fill="#fff"/>
+            </g>
+            <g transform="translate(73.629 0)">
+              <path d="M317.531,673.607q-1.016-.725-4.276-.725-3.088,0-4.089.766t-1,3.139v8.73h2.364v-5.438h5.647v5.438h2.366v-8.855q0-2.332-1.013-3.055m-7,4.668v-1.53c0-.888.163-1.446.482-1.674a8.206,8.206,0,0,1,4.672,0q.494.336.493,1.594v1.613Z" transform="translate(-296.574 -672.882)" fill="#fff"/>
+              <path d="M274.482,681.538v.426c.019,2.04-.241,2.8-1.168,3.43-.778.538-1.557.667-3.93.667a7.483,7.483,0,0,1-3.3-.389c-1.205-.538-1.78-1.538-1.928-3.3-.037-.371-.056-.89-.074-1.334l-.019-.816v-.816l-.018-.8c0-2.206.278-3.281,1.075-4.041a4.232,4.232,0,0,1,2.614-1.038c.278-.018.519-.037,1.075-.037.315-.019.853-.019,1.15-.019,1.835,0,2.447.111,3.133.519a2.851,2.851,0,0,1,1.223,2.392c.037.408.056.612.074,1.316h-2.354c0-.13-.019-.241-.019-.315-.018-1.631-.334-1.873-2.5-1.873-1.427,0-2.15.13-2.484.482-.334.334-.464.779-.5,1.78-.019.241-.019.649-.019,1.427,0,.482,0,1.224.019,2.058.037,2.373.445,2.762,2.873,2.762,2.3,0,2.743-.315,2.743-1.928v-.556Z" transform="translate(-264.045 -673.318)" fill="#fff"/>
+              <path d="M357.986,680.126a2.157,2.157,0,0,0,1.538-.408c.352-.316.445-.668.445-1.724,0-1.724-.3-2.058-1.817-2.058h-3.485v4.19ZM352.3,673.9h6.081c2.985,0,4,.927,4,3.689,0,2.466-.426,3.133-2.225,3.486v.092c1.427.092,2.095.853,2.095,2.41v2.688h-2.392v-2.225A1.56,1.56,0,0,0,358,682.146h-3.337v4.116H352.3Z" transform="translate(-329.108 -673.63)" fill="#fff"/>
+              <path d="M405.236,679.387c.037.723.037,1.131.037,2.484,0,1.965-.3,2.855-1.187,3.485-.76.556-1.668.7-4.319.7-2.28,0-3.207-.2-4.022-.89-.964-.8-1.3-1.928-1.28-4.319V679.5a17.847,17.847,0,0,1,.167-2.874,3.372,3.372,0,0,1,1.891-2.725,8.435,8.435,0,0,1,3.485-.427,9.866,9.866,0,0,1,3.448.3,2.477,2.477,0,0,1,1.687,2.169,9.168,9.168,0,0,1,.093,1.353h-2.391c-.074-1.65-.371-1.836-2.855-1.836-2.076,0-2.633.223-2.929,1.205a5.876,5.876,0,0,0-.167,1.706l-.019.426v.834s0,.464.019,1.075v.538c.019,2.465.408,2.836,3.059,2.836,1.483,0,2.131-.111,2.466-.445a2.889,2.889,0,0,0,.482-1.983c0-.093,0-.278-.018-.5h-3.1v-1.761Z" transform="translate(-360.198 -673.318)" fill="#fff"/>
+              <path d="M443.207,680.3a12.252,12.252,0,0,0,.056,1.743c.092,1,.315,1.483.815,1.724a5.283,5.283,0,0,0,2.318.26c2.02,0,2.484-.2,2.8-1.168a6.322,6.322,0,0,0,.223-1.65V679.72c0-1.687,0-1.594-.019-1.891-.056-1.205-.3-1.761-.853-2.058a4.828,4.828,0,0,0-2.206-.259,5.181,5.181,0,0,0-2.206.241c-.538.278-.778.76-.871,1.724a11.89,11.89,0,0,0-.056,1.464Zm6.637-6.34a3.312,3.312,0,0,1,1.835,2.669,16.45,16.45,0,0,1,.148,2.966,19.126,19.126,0,0,1-.13,3.207,3.242,3.242,0,0,1-1.669,2.67c-.816.445-1.761.593-3.893.593-1.947,0-2.892-.167-3.689-.649a3.319,3.319,0,0,1-1.52-2.521,17.2,17.2,0,0,1-.13-2.725c0-.908.019-1.687.037-2.354a4.4,4.4,0,0,1,1.186-3.319c.89-.778,1.909-1.02,4.3-1.02a7.542,7.542,0,0,1,3.523.482" transform="translate(-394.358 -673.318)" fill="#fff"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="header-eyebrow">Internal · Team Communications</div>
+  </div>
+  <div class="header-bottom">
+    <nav class="header-nav">
+      <button class="h-nav-btn active" onclick="showPanel('submit')">Ask a question</button>
+      <button class="h-nav-btn" onclick="showPanel('admin')" id="admin-nav-btn">
+        Admin
+        <span class="count-pill" id="pending-count" style="display:none">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
 
-  <nav class="nav">
-    <button class="nav-btn active" onclick="showPanel('submit')">Submit a question</button>
-    <button class="nav-btn" onclick="showPanel('admin')" id="admin-nav-btn">
-      Admin panel <span class="count-pill" id="pending-count" style="display:none">0</span>
-    </button>
-  </nav>
+<main class="main">
 
   <!-- SUBMIT PANEL -->
   <div class="panel active" id="panel-submit">
-    <div class="session-tabs">
-      <button class="sess-btn active" id="stab-1" onclick="selectSession(1)">Session 1</button>
-      <button class="sess-btn" id="stab-2" onclick="selectSession(2)">Session 2</button>
+
+    <div class="session-cards">
+      <button class="sess-card coffee active" id="card-coffee" onclick="selectSession('coffee')">
+        <span class="sess-icon">☕</span>
+        <div class="sess-name">Coffee with Chris</div>
+        <div class="sess-desc">Business updates, direction &amp; open Q&amp;A with leadership</div>
+      </button>
+      <button class="sess-card beer" id="card-beer" onclick="selectSession('beer')">
+        <span class="sess-icon">🍺</span>
+        <div class="sess-name">On Tap with Chris</div>
+        <div class="sess-desc">Casual, informal — connect, share ideas &amp; spend time together</div>
+      </button>
     </div>
-    <div class="field">
-      <label>Your name <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
-      <input type="text" id="sub-name" placeholder="e.g. Sarah M." autocomplete="off" />
+
+    <div class="agenda-box coffee-agenda visible" id="agenda-coffee">
+      <div class="agenda-title">What to expect</div>
+      <ul class="agenda-items">
+        <li>More visibility into what's happening across the company</li>
+        <li>Direct access to leadership — open conversation</li>
+        <li>Business updates, direction &amp; what's top of mind</li>
+        <li>Live Q&amp;A during the session</li>
+        <li>Held every four weeks</li>
+      </ul>
     </div>
-    <div class="field">
-      <label>Your question</label>
-      <textarea id="sub-question" placeholder="Type your question here..."></textarea>
+
+    <div class="agenda-box beer-agenda" id="agenda-beer">
+      <div class="agenda-title">What to expect</div>
+      <ul class="agenda-items">
+        <li>Casual, less structured — no set agenda</li>
+        <li>Questions live and in advance</li>
+        <li>Connect, share ideas &amp; spend time as a team</li>
+        <li>Ideally live and in person!</li>
+        <li>Alternates with Coffee with Chris every ~4 weeks</li>
+      </ul>
+      <div class="agenda-note">Lederhosen optional.</div>
     </div>
-    <button class="submit-btn" id="sub-btn" onclick="submitQuestion()">Submit question</button>
-    <div class="toast" id="sub-toast"></div>
+
+    <div class="form-card">
+      <div class="form-title" id="form-title">Submit a question</div>
+      <div class="form-sub" id="form-sub">Questions are reviewed before the session. We'll get to as many as we can!</div>
+
+      <div class="field">
+        <label>Your name <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px">(optional)</span></label>
+        <input type="text" id="sub-name" placeholder="e.g. Sarah M." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>Your question</label>
+        <textarea id="sub-question" placeholder="Type your question here..."></textarea>
+      </div>
+      <button class="submit-btn" id="sub-btn" onclick="submitQuestion()">Submit question</button>
+      <div class="toast" id="sub-toast"></div>
+    </div>
+
+    <div class="sealion-deco">
+      <svg width="20" height="20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="62" rx="28" ry="22" fill="#21409A"/>
+        <ellipse cx="50" cy="42" rx="18" ry="20" fill="#21409A"/>
+        <ellipse cx="50" cy="30" rx="12" ry="14" fill="#21409A"/>
+        <circle cx="44" cy="26" r="2.5" fill="white"/>
+        <circle cx="56" cy="26" r="2.5" fill="white"/>
+        <path d="M26 65 Q18 58 20 72 Q28 75 30 68Z" fill="#21409A"/>
+        <path d="M74 65 Q82 58 80 72 Q72 75 70 68Z" fill="#21409A"/>
+        <ellipse cx="50" cy="79" rx="20" ry="8" fill="#21409A"/>
+        <path d="M38 82 Q30 90 25 88 Q28 80 35 79Z" fill="#21409A"/>
+        <path d="M62 82 Q70 90 75 88 Q72 80 65 79Z" fill="#21409A"/>
+        <path d="M44 34 Q50 38 56 34" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span style="font-size:12px; color:var(--hint)">Sealion Cargo · People Forward</span>
+    </div>
+
   </div>
 
   <!-- ADMIN PANEL -->
   <div class="panel" id="panel-admin">
 
-    <!-- PASSWORD SCREEN -->
-    <div class="pw-screen active" id="pw-screen">
-      <div class="lock-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
+    <div class="pw-wrap active" id="pw-screen">
+      <div class="pw-card">
+        <div class="pw-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21409A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div class="pw-title">Admin access</div>
+        <div class="pw-sub">Enter the password to manage submitted questions for Coffee with Chris and On Tap with Chris.</div>
+        <div class="pw-row">
+          <input type="password" id="pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')checkPassword()" autocomplete="off" />
+          <button class="pw-btn" onclick="checkPassword()">Unlock</button>
+        </div>
+        <div class="pw-error" id="pw-error">Incorrect password — try again.</div>
       </div>
-      <div class="pw-title">Admin access</div>
-      <div class="pw-sub">Enter the password to view and manage submitted questions.</div>
-      <div class="pw-row">
-        <input type="password" id="pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')checkPassword()" autocomplete="off" />
-        <button class="pw-btn" onclick="checkPassword()">Unlock</button>
-      </div>
-      <div class="pw-error" id="pw-error">Incorrect password. Try again.</div>
     </div>
 
-    <!-- UNLOCKED CONTENT -->
-    <div class="admin-unlocked" id="admin-unlocked">
+    <div class="admin-content" id="admin-content">
       <div class="admin-toolbar">
         <div class="filter-group">
           <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
@@ -506,7 +727,7 @@
           <button class="tool-btn" onclick="exportCSV()">Export CSV</button>
           <button class="tool-btn" onclick="window.print()">Print</button>
           <button class="tool-btn danger" onclick="clearAll()">Clear all</button>
-          <button class="tool-btn" onclick="lockAdmin()" title="Lock admin panel">Lock</button>
+          <button class="tool-btn lock" onclick="lockAdmin()">Lock</button>
         </div>
       </div>
       <div id="admin-list"></div>
@@ -514,19 +735,23 @@
 
   </div>
 
-</div>
+</main>
 
 <script>
   let questions = [];
-  let selectedSession = 1;
+  let selectedSession = 'coffee';
   let currentFilter = 'all';
   let adminUnlocked = false;
-  const KEY = 'townhall_qa_v2';
+  const KEY = 'sealion_qa_v1';
   const ADMIN_PW = 'admin1255';
+
+  const SESSIONS = {
+    coffee: { label: 'Coffee with Chris', icon: '☕' },
+    beer:   { label: 'On Tap with Chris', icon: '🍺' }
+  };
 
   function load() {
     try { questions = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { questions = []; }
-    renderAdmin();
     updateBadge();
   }
 
@@ -544,16 +769,15 @@
 
   function showPanel(id) {
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.h-nav-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('panel-' + id).classList.add('active');
-    document.querySelectorAll('.nav-btn')[id === 'submit' ? 0 : 1].classList.add('active');
+    document.querySelectorAll('.h-nav-btn')[id === 'submit' ? 0 : 1].classList.add('active');
     if (id === 'admin') {
-      if (adminUnlocked) {
-        showAdminContent();
-      } else {
+      if (adminUnlocked) { showAdminContent(); }
+      else {
         document.getElementById('pw-screen').classList.add('active');
-        document.getElementById('admin-unlocked').classList.remove('active');
-        setTimeout(() => document.getElementById('pw-input').focus(), 50);
+        document.getElementById('admin-content').classList.remove('active');
+        setTimeout(() => document.getElementById('pw-input').focus(), 80);
       }
     }
   }
@@ -576,21 +800,31 @@
 
   function showAdminContent() {
     document.getElementById('pw-screen').classList.remove('active');
-    document.getElementById('admin-unlocked').classList.add('active');
+    document.getElementById('admin-content').classList.add('active');
     renderAdmin();
   }
 
   function lockAdmin() {
     adminUnlocked = false;
     document.getElementById('pw-screen').classList.add('active');
-    document.getElementById('admin-unlocked').classList.remove('active');
-    setTimeout(() => document.getElementById('pw-input').focus(), 50);
+    document.getElementById('admin-content').classList.remove('active');
+    setTimeout(() => document.getElementById('pw-input').focus(), 80);
   }
 
-  function selectSession(n) {
-    selectedSession = n;
-    document.getElementById('stab-1').classList.toggle('active', n === 1);
-    document.getElementById('stab-2').classList.toggle('active', n === 2);
+  function selectSession(s) {
+    selectedSession = s;
+    document.getElementById('card-coffee').classList.toggle('active', s === 'coffee');
+    document.getElementById('card-beer').classList.toggle('active', s === 'beer');
+    const agCoffee = document.getElementById('agenda-coffee');
+    const agBeer = document.getElementById('agenda-beer');
+    agCoffee.classList.toggle('visible', s === 'coffee');
+    agBeer.classList.toggle('visible', s === 'beer');
+    const titles = {
+      coffee: ['Submit a question for Coffee with Chris', 'Questions are reviewed before the session. We\'ll get to as many as we can!'],
+      beer:   ['Submit a question for On Tap with Chris', 'Casual and open — ask anything, no set agenda.']
+    };
+    document.getElementById('form-title').textContent = titles[s][0];
+    document.getElementById('form-sub').textContent = titles[s][1];
   }
 
   function submitQuestion() {
@@ -612,7 +846,7 @@
     document.getElementById('sub-question').value = '';
     document.getElementById('sub-name').value = '';
     showToast('Question submitted — thanks! We\'ll get to as many as we can.', 'success');
-    setTimeout(() => { btn.disabled = false; btn.textContent = 'Submit question'; }, 2000);
+    setTimeout(() => { btn.disabled = false; btn.textContent = 'Submit question'; }, 2500);
   }
 
   function showToast(msg, type) {
@@ -620,7 +854,7 @@
     t.textContent = msg;
     t.className = 'toast ' + type;
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.className = 'toast'; }, 4000);
+    t._timer = setTimeout(() => { t.className = 'toast'; }, 4500);
   }
 
   function setFilter(f, btn) {
@@ -640,18 +874,19 @@
   function renderAdmin() {
     const container = document.getElementById('admin-list');
     let html = '';
-    let anyShown = false;
 
-    for (const s of [1, 2]) {
+    for (const s of ['coffee', 'beer']) {
       const sq = applyFilter(questions.filter(q => q.session === s)).slice().reverse();
-      anyShown = anyShown || sq.length > 0;
+      const sess = SESSIONS[s];
       html += `<div class="session-section">
         <div class="session-heading">
-          <span>Session ${s}</span>
-          <span class="session-count">${sq.length} question${sq.length !== 1 ? 's' : ''}</span>
+          <span class="sess-heading-icon">${sess.icon}</span>
+          <span class="sess-heading-name">${sess.label}</span>
+          <span class="sess-heading-count">${sq.length} question${sq.length !== 1 ? 's' : ''}</span>
         </div>`;
+
       if (sq.length === 0) {
-        html += `<div class="empty-state">No questions${currentFilter !== 'all' ? ' matching this filter' : ''} for Session ${s}.</div>`;
+        html += `<div class="empty-state">No questions${currentFilter !== 'all' ? ' matching this filter' : ''} yet.</div>`;
       } else {
         for (const q of sq) {
           const d = new Date(q.time);
@@ -660,16 +895,16 @@
             <div class="q-meta">
               <span class="q-name">${esc(q.name)}</span>
               <span class="q-time">${ts}</span>
-              ${q.flagged ? '<span class="badge flagged">flagged</span>' : ''}
-              ${q.answered ? '<span class="badge answered">answered</span>' : ''}
+              ${q.flagged ? '<span class="badge flagged-b">Flagged</span>' : ''}
+              ${q.answered ? '<span class="badge answered-b">Answered</span>' : ''}
             </div>
             <div class="q-text" id="qt-${q.id}">${esc(q.text)}</div>
             <textarea class="q-edit-input" id="qe-${q.id}" onkeydown="editKey(event,'${q.id}')">${esc(q.text)}</textarea>
             <div class="q-actions">
-              <button class="q-btn edit" onclick="startEdit('${q.id}')">Edit</button>
+              <button class="q-btn edit" id="editbtn-${q.id}" onclick="startEdit('${q.id}')">Edit</button>
               <button class="q-btn save" id="save-${q.id}" onclick="saveEdit('${q.id}')" style="display:none">Save</button>
-              <button class="q-btn" id="cancel-${q.id}" onclick="cancelEdit('${q.id}')" style="display:none">Cancel</button>
-              <button class="q-btn done" onclick="toggleAnswered('${q.id}')">${q.answered ? 'Unmark answered' : 'Mark answered'}</button>
+              <button class="q-btn" id="cancel-${q.id}" onclick="renderAdmin()" style="display:none">Cancel</button>
+              <button class="q-btn done" onclick="toggleAnswered('${q.id}')">${q.answered ? 'Unmark' : 'Mark answered'}</button>
               <button class="q-btn" onclick="toggleFlag('${q.id}')">${q.flagged ? 'Unflag' : 'Flag'}</button>
               <button class="q-btn del" onclick="deleteQ('${q.id}')">Delete</button>
             </div>
@@ -679,8 +914,8 @@
       html += '</div>';
     }
 
-    if (!anyShown && questions.length === 0) {
-      container.innerHTML = `<div class="empty-state" style="margin-top:8px">No questions yet. Share the "Submit a question" tab with your audience.</div>`;
+    if (questions.length === 0 && currentFilter === 'all') {
+      container.innerHTML = `<div class="empty-state" style="margin-top:4px">No questions submitted yet. Share the page with your team!</div>`;
     } else {
       container.innerHTML = html;
     }
@@ -693,10 +928,9 @@
   function startEdit(id) {
     document.getElementById('qt-' + id).style.display = 'none';
     const ea = document.getElementById('qe-' + id);
-    ea.style.display = 'block';
-    ea.focus();
+    ea.style.display = 'block'; ea.focus();
     ea.setSelectionRange(ea.value.length, ea.value.length);
-    document.querySelector(`[onclick="startEdit('${id}')"]`).style.display = 'none';
+    document.getElementById('editbtn-' + id).style.display = 'none';
     document.getElementById('save-' + id).style.display = 'inline-block';
     document.getElementById('cancel-' + id).style.display = 'inline-block';
   }
@@ -708,13 +942,9 @@
     renderAdmin();
   }
 
-  function cancelEdit(id) {
-    renderAdmin();
-  }
-
   function editKey(e, id) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveEdit(id); }
-    if (e.key === 'Escape') cancelEdit(id);
+    if (e.key === 'Escape') renderAdmin();
   }
 
   function toggleAnswered(id) {
@@ -735,8 +965,7 @@
 
   function clearAll() {
     if (!confirm('Delete ALL questions? This cannot be undone.')) return;
-    questions = [];
-    save(); renderAdmin();
+    questions = []; save(); renderAdmin();
   }
 
   function exportCSV() {
@@ -744,9 +973,8 @@
     const rows = [['Session','Name','Question','Submitted','Status','Flagged']];
     for (const q of questions) {
       rows.push([
-        'Session ' + q.session,
-        q.name,
-        q.text,
+        SESSIONS[q.session]?.label || q.session,
+        q.name, q.text,
         new Date(q.time).toLocaleString(),
         q.answered ? 'Answered' : 'Pending',
         q.flagged ? 'Yes' : 'No'
@@ -755,7 +983,7 @@
     const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
-    a.download = 'townhall_questions.csv';
+    a.download = 'sealion_questions.csv';
     a.click();
   }
 
