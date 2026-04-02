@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Town Hall Q&A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f8f5;
+    --surface: #ffffff;
+    --raised: #f2f1ee;
+    --border: rgba(0,0,0,0.1);
+    --border-em: rgba(0,0,0,0.18);
+    --ink: #1a1a18;
+    --muted: #6b6b67;
+    --hint: #a0a09c;
+    --accent: #1a5cff;
+    --accent-soft: rgba(26,92,255,0.08);
+    --accent-text: #0040cc;
+    --success: #1a7a45;
+    --success-bg: #e6f5ed;
+    --warning: #7a4f00;
+    --warning-bg: #fff3d6;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --font-body: 'DM Sans', sans-serif;
+    --font-display: 'DM Serif Display', serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    min-height: 100vh;
+  }
+
+  /* LAYOUT */
+  .app-shell {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+  }
+
+  /* HEADER */
+  .site-header {
+    padding: 32px 0 0;
+    margin-bottom: 8px;
+  }
+  .site-header h1 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+  .site-header p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin: 20px 0 0;
+  }
+  .nav-btn {
+    padding: 12px 4px;
+    margin-right: 28px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.15s, border-color 0.15s;
+    position: relative;
+    top: 1px;
+    white-space: nowrap;
+  }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-btn:hover:not(.active) { color: var(--ink); }
+  .count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  /* PANELS */
+  .panel { display: none; padding: 28px 0 0; }
+  .panel.active { display: block; }
+
+  /* SESSION TABS */
+  .session-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .sess-btn {
+    padding: 7px 18px;
+    border-radius: 99px;
+    border: 1px solid var(--border-em);
+    background: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .sess-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  /* FORM FIELDS */
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 7px;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-em);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    resize: vertical;
+    appearance: none;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .field textarea { min-height: 100px; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .submit-btn:hover { opacity: 0.9; }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .toast {
+    display: none;
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .toast.success { display: block; background: var(--success-bg); color: var(--success); }
+  .toast.error { display: block; background: var(--danger-bg); color: var(--danger); }
+
+  /* ADMIN */
+  .admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 6px 13px;
+    border-radius: 99px;
+    border: 1px solid var(--border-em);
+    background: none;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .filter-btn:hover:not(.active) { background: var(--raised); color: var(--ink); }
+
+  .action-group { display: flex; gap: 6px; }
+  .tool-btn {
+    padding: 7px 13px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-em);
+    background: var(--surface);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tool-btn:hover { background: var(--raised); color: var(--ink); }
+  .tool-btn.danger { color: var(--danger); border-color: rgba(185,28,28,0.25); }
+  .tool-btn.danger:hover { background: var(--danger-bg); }
+
+  /* SESSION SECTION */
+  .session-section { margin-bottom: 32px; }
+  .session-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .session-heading span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .session-count {
+    font-size: 11px;
+    color: var(--hint);
+    font-weight: 400;
+  }
+
+  /* Q CARDS */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+  .q-card:hover { border-color: var(--border-em); }
+  .q-card.answered { opacity: 0.5; }
+  .q-card.flagged { border-left: 3px solid var(--accent); padding-left: 15px; }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+  }
+  .q-name { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .q-time { font-size: 11px; color: var(--hint); }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+  .badge.pre { background: var(--raised); color: var(--muted); }
+  .badge.answered { background: var(--success-bg); color: var(--success); }
+  .badge.flagged { background: var(--accent-soft); color: var(--accent-text); }
+
+  .q-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .q-edit-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border-em);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 60px;
+    outline: none;
+    margin-bottom: 10px;
+    display: none;
+  }
+  .q-edit-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  .q-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .q-btn {
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: 1px solid var(--border-em);
+    background: none;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .q-btn:hover { background: var(--raised); color: var(--ink); }
+  .q-btn.edit { color: var(--accent-text); border-color: rgba(26,92,255,0.3); }
+  .q-btn.edit:hover { background: var(--accent-soft); }
+  .q-btn.done { color: var(--success); border-color: rgba(26,122,69,0.3); }
+  .q-btn.done:hover { background: var(--success-bg); }
+  .q-btn.del { color: var(--danger); border-color: rgba(185,28,28,0.25); }
+  .q-btn.del:hover { background: var(--danger-bg); }
+  .q-btn.save { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .q-btn.save:hover { opacity: 0.88; }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--hint);
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px dashed var(--border-em);
+    border-radius: var(--radius-lg);
+  }
+
+  /* PASSWORD SCREEN */
+  .pw-screen {
+    display: none;
+    padding: 48px 0 0;
+    max-width: 340px;
+  }
+  .pw-screen.active { display: block; }
+  .pw-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .pw-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .pw-row {
+    display: flex;
+    gap: 8px;
+  }
+  .pw-row input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid var(--border-em);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .pw-row input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .pw-btn {
+    padding: 11px 20px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+  }
+  .pw-btn:hover { opacity: 0.85; }
+  .pw-error {
+    display: none;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--danger);
+    font-weight: 500;
+  }
+  .pw-error.visible { display: block; }
+  .lock-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--raised);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .admin-unlocked { display: none; }
+  .admin-unlocked.active { display: block; }
+
+  /* PRINT */
+  @media print {
+    .nav, .q-actions, .admin-toolbar, .tool-btn, .filter-btn { display: none !important; }
+    .panel { display: block !important; }
+    #panel-submit { display: none !important; }
+    body { background: white; }
+    .q-card { break-inside: avoid; border: 1px solid #ddd; margin-bottom: 8px; }
+  }
+
+  @media (max-width: 480px) {
+    .site-header h1 { font-size: 26px; }
+    .admin-toolbar { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="site-header">
+    <h1>Town Hall Q&A</h1>
+    <p>Submit your questions for Chris and the team</p>
+  </header>
+
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showPanel('submit')">Submit a question</button>
+    <button class="nav-btn" onclick="showPanel('admin')" id="admin-nav-btn">
+      Admin panel <span class="count-pill" id="pending-count" style="display:none">0</span>
+    </button>
+  </nav>
+
+  <!-- SUBMIT PANEL -->
+  <div class="panel active" id="panel-submit">
+    <div class="session-tabs">
+      <button class="sess-btn active" id="stab-1" onclick="selectSession(1)">Session 1</button>
+      <button class="sess-btn" id="stab-2" onclick="selectSession(2)">Session 2</button>
+    </div>
+    <div class="field">
+      <label>Your name <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+      <input type="text" id="sub-name" placeholder="e.g. Sarah M." autocomplete="off" />
+    </div>
+    <div class="field">
+      <label>Your question</label>
+      <textarea id="sub-question" placeholder="Type your question here..."></textarea>
+    </div>
+    <button class="submit-btn" id="sub-btn" onclick="submitQuestion()">Submit question</button>
+    <div class="toast" id="sub-toast"></div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="panel" id="panel-admin">
+
+    <!-- PASSWORD SCREEN -->
+    <div class="pw-screen active" id="pw-screen">
+      <div class="lock-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div class="pw-title">Admin access</div>
+      <div class="pw-sub">Enter the password to view and manage submitted questions.</div>
+      <div class="pw-row">
+        <input type="password" id="pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')checkPassword()" autocomplete="off" />
+        <button class="pw-btn" onclick="checkPassword()">Unlock</button>
+      </div>
+      <div class="pw-error" id="pw-error">Incorrect password. Try again.</div>
+    </div>
+
+    <!-- UNLOCKED CONTENT -->
+    <div class="admin-unlocked" id="admin-unlocked">
+      <div class="admin-toolbar">
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+          <button class="filter-btn" onclick="setFilter('flagged',this)">Flagged</button>
+          <button class="filter-btn" onclick="setFilter('pending',this)">Pending</button>
+          <button class="filter-btn" onclick="setFilter('answered',this)">Answered</button>
+        </div>
+        <div class="action-group">
+          <button class="tool-btn" onclick="exportCSV()">Export CSV</button>
+          <button class="tool-btn" onclick="window.print()">Print</button>
+          <button class="tool-btn danger" onclick="clearAll()">Clear all</button>
+          <button class="tool-btn" onclick="lockAdmin()" title="Lock admin panel">Lock</button>
+        </div>
+      </div>
+      <div id="admin-list"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  let questions = [];
+  let selectedSession = 1;
+  let currentFilter = 'all';
+  let adminUnlocked = false;
+  const KEY = 'townhall_qa_v2';
+  const ADMIN_PW = 'admin1255';
+
+  function load() {
+    try { questions = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { questions = []; }
+    renderAdmin();
+    updateBadge();
+  }
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(questions));
+    updateBadge();
+  }
+
+  function updateBadge() {
+    const n = questions.filter(q => !q.answered).length;
+    const el = document.getElementById('pending-count');
+    el.textContent = n;
+    el.style.display = n > 0 ? 'inline-flex' : 'none';
+  }
+
+  function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    document.querySelectorAll('.nav-btn')[id === 'submit' ? 0 : 1].classList.add('active');
+    if (id === 'admin') {
+      if (adminUnlocked) {
+        showAdminContent();
+      } else {
+        document.getElementById('pw-screen').classList.add('active');
+        document.getElementById('admin-unlocked').classList.remove('active');
+        setTimeout(() => document.getElementById('pw-input').focus(), 50);
+      }
+    }
+  }
+
+  function checkPassword() {
+    const val = document.getElementById('pw-input').value;
+    const err = document.getElementById('pw-error');
+    if (val === ADMIN_PW) {
+      adminUnlocked = true;
+      document.getElementById('pw-input').value = '';
+      err.classList.remove('visible');
+      showAdminContent();
+    } else {
+      err.classList.add('visible');
+      document.getElementById('pw-input').value = '';
+      document.getElementById('pw-input').focus();
+      setTimeout(() => err.classList.remove('visible'), 3000);
+    }
+  }
+
+  function showAdminContent() {
+    document.getElementById('pw-screen').classList.remove('active');
+    document.getElementById('admin-unlocked').classList.add('active');
+    renderAdmin();
+  }
+
+  function lockAdmin() {
+    adminUnlocked = false;
+    document.getElementById('pw-screen').classList.add('active');
+    document.getElementById('admin-unlocked').classList.remove('active');
+    setTimeout(() => document.getElementById('pw-input').focus(), 50);
+  }
+
+  function selectSession(n) {
+    selectedSession = n;
+    document.getElementById('stab-1').classList.toggle('active', n === 1);
+    document.getElementById('stab-2').classList.toggle('active', n === 2);
+  }
+
+  function submitQuestion() {
+    const q = document.getElementById('sub-question').value.trim();
+    if (!q) { showToast('Please enter a question before submitting.', 'error'); return; }
+    const btn = document.getElementById('sub-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitted!';
+    questions.push({
+      id: Date.now() + '_' + Math.random().toString(36).slice(2),
+      session: selectedSession,
+      name: document.getElementById('sub-name').value.trim() || 'Anonymous',
+      text: q,
+      time: new Date().toISOString(),
+      answered: false,
+      flagged: false
+    });
+    save();
+    document.getElementById('sub-question').value = '';
+    document.getElementById('sub-name').value = '';
+    showToast('Question submitted — thanks! We\'ll get to as many as we can.', 'success');
+    setTimeout(() => { btn.disabled = false; btn.textContent = 'Submit question'; }, 2000);
+  }
+
+  function showToast(msg, type) {
+    const t = document.getElementById('sub-toast');
+    t.textContent = msg;
+    t.className = 'toast ' + type;
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.className = 'toast'; }, 4000);
+  }
+
+  function setFilter(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderAdmin();
+  }
+
+  function applyFilter(qs) {
+    if (currentFilter === 'flagged') return qs.filter(q => q.flagged);
+    if (currentFilter === 'pending') return qs.filter(q => !q.answered);
+    if (currentFilter === 'answered') return qs.filter(q => q.answered);
+    return qs;
+  }
+
+  function renderAdmin() {
+    const container = document.getElementById('admin-list');
+    let html = '';
+    let anyShown = false;
+
+    for (const s of [1, 2]) {
+      const sq = applyFilter(questions.filter(q => q.session === s)).slice().reverse();
+      anyShown = anyShown || sq.length > 0;
+      html += `<div class="session-section">
+        <div class="session-heading">
+          <span>Session ${s}</span>
+          <span class="session-count">${sq.length} question${sq.length !== 1 ? 's' : ''}</span>
+        </div>`;
+      if (sq.length === 0) {
+        html += `<div class="empty-state">No questions${currentFilter !== 'all' ? ' matching this filter' : ''} for Session ${s}.</div>`;
+      } else {
+        for (const q of sq) {
+          const d = new Date(q.time);
+          const ts = d.toLocaleDateString('en-CA', {month:'short',day:'numeric'}) + ' · ' + d.toLocaleTimeString('en-CA', {hour:'2-digit',minute:'2-digit'});
+          html += `<div class="q-card${q.answered ? ' answered' : ''}${q.flagged ? ' flagged' : ''}" id="card-${q.id}">
+            <div class="q-meta">
+              <span class="q-name">${esc(q.name)}</span>
+              <span class="q-time">${ts}</span>
+              ${q.flagged ? '<span class="badge flagged">flagged</span>' : ''}
+              ${q.answered ? '<span class="badge answered">answered</span>' : ''}
+            </div>
+            <div class="q-text" id="qt-${q.id}">${esc(q.text)}</div>
+            <textarea class="q-edit-input" id="qe-${q.id}" onkeydown="editKey(event,'${q.id}')">${esc(q.text)}</textarea>
+            <div class="q-actions">
+              <button class="q-btn edit" onclick="startEdit('${q.id}')">Edit</button>
+              <button class="q-btn save" id="save-${q.id}" onclick="saveEdit('${q.id}')" style="display:none">Save</button>
+              <button class="q-btn" id="cancel-${q.id}" onclick="cancelEdit('${q.id}')" style="display:none">Cancel</button>
+              <button class="q-btn done" onclick="toggleAnswered('${q.id}')">${q.answered ? 'Unmark answered' : 'Mark answered'}</button>
+              <button class="q-btn" onclick="toggleFlag('${q.id}')">${q.flagged ? 'Unflag' : 'Flag'}</button>
+              <button class="q-btn del" onclick="deleteQ('${q.id}')">Delete</button>
+            </div>
+          </div>`;
+        }
+      }
+      html += '</div>';
+    }
+
+    if (!anyShown && questions.length === 0) {
+      container.innerHTML = `<div class="empty-state" style="margin-top:8px">No questions yet. Share the "Submit a question" tab with your audience.</div>`;
+    } else {
+      container.innerHTML = html;
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function startEdit(id) {
+    document.getElementById('qt-' + id).style.display = 'none';
+    const ea = document.getElementById('qe-' + id);
+    ea.style.display = 'block';
+    ea.focus();
+    ea.setSelectionRange(ea.value.length, ea.value.length);
+    document.querySelector(`[onclick="startEdit('${id}')"]`).style.display = 'none';
+    document.getElementById('save-' + id).style.display = 'inline-block';
+    document.getElementById('cancel-' + id).style.display = 'inline-block';
+  }
+
+  function saveEdit(id) {
+    const ea = document.getElementById('qe-' + id);
+    const q = questions.find(x => x.id === id);
+    if (q && ea.value.trim()) { q.text = ea.value.trim(); save(); }
+    renderAdmin();
+  }
+
+  function cancelEdit(id) {
+    renderAdmin();
+  }
+
+  function editKey(e, id) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveEdit(id); }
+    if (e.key === 'Escape') cancelEdit(id);
+  }
+
+  function toggleAnswered(id) {
+    const q = questions.find(x => x.id === id);
+    if (q) { q.answered = !q.answered; save(); renderAdmin(); }
+  }
+
+  function toggleFlag(id) {
+    const q = questions.find(x => x.id === id);
+    if (q) { q.flagged = !q.flagged; save(); renderAdmin(); }
+  }
+
+  function deleteQ(id) {
+    if (!confirm('Delete this question?')) return;
+    questions = questions.filter(x => x.id !== id);
+    save(); renderAdmin();
+  }
+
+  function clearAll() {
+    if (!confirm('Delete ALL questions? This cannot be undone.')) return;
+    questions = [];
+    save(); renderAdmin();
+  }
+
+  function exportCSV() {
+    if (!questions.length) { alert('No questions to export.'); return; }
+    const rows = [['Session','Name','Question','Submitted','Status','Flagged']];
+    for (const q of questions) {
+      rows.push([
+        'Session ' + q.session,
+        q.name,
+        q.text,
+        new Date(q.time).toLocaleString(),
+        q.answered ? 'Answered' : 'Pending',
+        q.flagged ? 'Yes' : 'No'
+      ]);
+    }
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+    a.download = 'townhall_questions.csv';
+    a.click();
+  }
+
+  load();
+</script>
+</body>
+</html>
